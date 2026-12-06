@@ -9,6 +9,16 @@ function LoginForm({ onLoginSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    try {
+      const data = await loginRequest(correo, password);
+      if (data.ok) {
+        onLoginSuccess(data);
+      } else {
+        setError(data.mensaje || 'Credenciales incorrectas');
+      }
+    } catch (err) {
+      setError('No se pudo conectar con el servidor.');
+    }
   };
 
   return (

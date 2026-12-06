@@ -1,9 +1,9 @@
 import LibroItem from './LibroItem';
 
-function LibroList({ books, rol, onEditar, onEliminar }) {
+function LibroList({ libros, rol, onEditar, onEliminar }) {
   return (
     <div className="card">
-      <h3>Catálogo de Libros ({books ? books.length : 0})</h3>
+      <h3>Catálogo de Libros ({libros ? libros.length : 0})</h3>
       <table className="tabla-libros">
         <thead>
           <tr>
@@ -16,7 +16,7 @@ function LibroList({ books, rol, onEditar, onEliminar }) {
           </tr>
         </thead>
         <tbody>
-          {books && books.map((libro) => (
+          {libros && libros.map((libro) => (
             <LibroItem
               key={libro.id}
               libro={libro}

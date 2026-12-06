@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'http://localhost:3000/api';
 
 export async function loginRequest(correo, password) {
   const res = await fetch(`${API_URL}/auth/login`, {
@@ -10,7 +10,9 @@ export async function loginRequest(correo, password) {
 }
 
 export async function getLibros(token) {
-  const res = await fetch(`${API_URL}/libros`);
+  const res = await fetch(`${API_URL}/libros`, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
   return res.json();
 }
 
@@ -22,7 +24,7 @@ export async function crearLibro(libro, token) {
       Authorization: `Bearer ${token}`
     },
     body: JSON.stringify({
-      title: libro.titulo,
+      titulo: libro.titulo,
       autor: libro.autor,
       categoria: libro.categoria,
       disponible: libro.disponible
@@ -35,7 +37,8 @@ export async function actualizarLibro(id, libro, token) {
   const res = await fetch(`${API_URL}/libros/${id}`, {
     method: 'PUT',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
     },
     body: JSON.stringify(libro)
   });
@@ -45,9 +48,7 @@ export async function actualizarLibro(id, libro, token) {
 export async function eliminarLibro(id, token) {
   const res = await fetch(`${API_URL}/libros/${id}`, {
     method: 'DELETE',
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
+    headers: { Authorization: `Bearer ${token}` }
   });
   return res.json();
 }

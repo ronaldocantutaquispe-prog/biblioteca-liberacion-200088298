@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function LibroForm({ onGuardar, libroEditando, onCancelarEdicion }) {
   const [titulo, setTitulo] = useState('');
@@ -6,14 +6,23 @@ function LibroForm({ onGuardar, libroEditando, onCancelarEdicion }) {
   const [categoria, setCategoria] = useState('');
   const [disponible, setDisponible] = useState(true);
 
-  const handleSubmit = (e) => {
-    onGuardar({
-      titulo,
-      autor,
-      categoria,
-      disponible
-    });
+  useEffect(() => {
+    if (libroEditando) {
+      setTitulo(libroEditando.titulo);
+      setAutor(libroEditando.autor);
+      setCategoria(libroEditando.categoria);
+      setDisponible(libroEditando.disponible);
+    } else {
+      setTitulo('');
+      setAutor('');
+      setCategoria('');
+      setDisponible(true);
+    }
+  }, [libroEditando]);
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onGuardar({ titulo, autor, categoria, disponible });
     setTitulo('');
     setAutor('');
     setCategoria('');

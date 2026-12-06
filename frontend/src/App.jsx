@@ -27,7 +27,7 @@ function App() {
   };
 
   useEffect(() => {
-    cargarLibros(token);
+    if (token) cargarLibros(token);
   }, [token]);
 
   const handleLoginSuccess = (data) => {
@@ -36,8 +36,6 @@ function App() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('usuario');
     setToken('');
     setUsuario(null);
     setLibros([]);
@@ -49,13 +47,14 @@ function App() {
       const data = await actualizarLibro(libroEditando.id, datosLibro, token);
       if (data.ok) {
         setLibroEditando(null);
+        cargarLibros(token);
       } else {
         setError(data.mensaje || 'Error al actualizar');
       }
     } else {
       const data = await crearLibro(datosLibro, token);
       if (data.ok) {
-        setLibros([...libros, data.libro]);
+        cargarLibros(token);
       } else {
         setError(data.mensaje || 'Error al crear');
       }
@@ -66,7 +65,7 @@ function App() {
     setError('');
     const data = await eliminarLibro(id, token);
     if (data.ok) {
-      console.log('Eliminado');
+      cargarLibros(token);
     } else {
       setError(data.mensaje || 'Error al eliminar');
     }
@@ -88,11 +87,13 @@ function App() {
             </div>
           )}
 
-          <LibroForm
-            onGuardar={handleGuardarLibro}
-            libroEditando={libroEditando}
-            onCancelarEdicion={() => setLibroEditando(null)}
-          />
+          {usuario?.rol === 'admin' && (
+            <LibroForm
+              onGuardar={handleGuardarLibro}
+              libroEditando={libroEditando}
+              onCancelarEdicion={() => setLibroEditando(null)}
+            />
+          )}
 
           <LibroList
             libros={libros}
